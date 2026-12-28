@@ -15,8 +15,7 @@ import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 
 @AndroidEntryPoint
-// TODO добавить наследование от AppCompatActivity
-class MainActivity {
+class MainActivity : AppCompatActivity() {
 
     private val viewModel by viewModels<MainViewModel>()
 
@@ -30,7 +29,7 @@ class MainActivity {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        // TODO Добавить выведение лэйаута activity_main на экран
+        setContentView(R.layout.activity_main)
 
         operationsRecyclerView = findViewById(R.id.operations_recycler)
 
@@ -52,6 +51,8 @@ class MainActivity {
                 income.text = totalItem?.income.toString()
                 outcome.text = totalItem?.outcome.toString()
                 totalSum.text = totalItem?.total.toString()
+
+                Log.e("TAGRTRT", "totalItem?.progress :${totalItem?.progress}")
                 progressBar.progress = totalItem?.progress?.toInt() ?: 0
             }
         }
